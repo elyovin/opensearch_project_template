@@ -70,14 +70,14 @@ class OpenSearchClient:
         Returns:
             number of successfully indexed documents.
         """
-        actions = [
+        actions = (
             {
                 "_index": index_name,
                 "_id": doc.pop("_id"),
                 "_source": doc,
             }
             for doc in documents
-        ]
+        )
 
         success, errors = helpers.bulk(
             self.client, actions, chunk_size=chunk_size, raise_on_error=False
