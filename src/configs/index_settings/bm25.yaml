@@ -1,0 +1,20 @@
+settings:
+  index:
+    similarity:
+      default:
+        type: "BM25"
+        k1: 1.2
+        b: 0.75
+    analysis:
+      analyzer:
+        default:
+          type: "standard"
+
+mappings:
+  properties:
+    title:
+      type: "text"
+      analyzer: "standard"
+    text:
+      type: "text"
+      analyzer: "standard"

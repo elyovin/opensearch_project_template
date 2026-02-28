@@ -1,0 +1,3 @@
+_target_: src.datasets.BeirDataset
+data_dir: "data/scifact"
+split: "test"

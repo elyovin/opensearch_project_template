@@ -1,0 +1,7 @@
+_target_: src.client.OpenSearchClient
+host: "localhost"
+port: 9200
+auth_user: "admin"
+auth_password: "admin"
+use_ssl: true
+verify_certs: false

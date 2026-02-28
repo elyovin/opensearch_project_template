@@ -1,22 +1,33 @@
-from abc import abstractmethod
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
 
 
-class BaseMetric:
+class BaseMetric(ABC):
     """
-    Base class for all metrics
+    Abstract base class for information retrieval metrics.
+
+    Args:
+        k (int): cutoff rank for the metric.
+        name (str | None): display name. Defaults to ClassName@k.
     """
 
-    def __init__(self, name=None, *args, **kwargs):
-        """
-        Args:
-            name (str | None): metric name to use in logger and writer.
-        """
-        self.name = name if name is not None else type(self).__name__
+    def __init__(self, k: int, name: str | None = None):
+        self.k = k
+        self.name = name if name else f"{type(self).__name__}@{k}"
 
     @abstractmethod
-    def __call__(self, **batch):
+    def compute(self, relevance_labels: list[int], **kwargs) -> float:
         """
-        Defines metric calculation logic for a given batch.
-        Can use external functions (like TorchMetrics) or custom ones.
+        Compute the metric for a single query.
+
+        Args:
+            relevance_labels: relevance grades of retrieved documents
+                sorted by retrieval rank. relevance_labels[i] is the
+                relevance grade of the document at rank i+1.
+            **kwargs: additional arguments (e.g. total_relevant for Recall).
+
+        Returns:
+            metric value (float).
         """
         raise NotImplementedError()

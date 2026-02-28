@@ -1,0 +1,14 @@
+defaults:
+  - opensearch: default
+  - retriever: bm25
+  - reranker: none
+  - dataset: example
+  - metrics: ir_metrics
+  - writer: wandb
+  - _self_
+
+pipeline:
+  save_dir: "saved"
+  override: true
+  seed: 42
+  index_name: "my_index"

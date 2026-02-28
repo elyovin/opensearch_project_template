@@ -1,0 +1,19 @@
+defaults:
+  - opensearch: default
+  - index_settings: bm25
+  - dataset: example
+  - _self_
+
+indexer:
+  _target_: src.indexer.BM25Indexer
+  index_name: "my_index"
+  force_reindex: false
+
+pipeline:
+  save_dir: "saved"
+  override: true
+  seed: 42
+
+writer:
+  run_name: "indexing"
+  id_length: 8

@@ -1,0 +1,19 @@
+k_values:
+  - 1
+  - 3
+  - 5
+  - 10
+  - 20
+  - 100
+
+metric_classes:
+  - src.metrics.NDCG
+  - src.metrics.MRR
+  - src.metrics.Precision
+  - src.metrics.Recall
+
+bootstrap:
+  _target_: src.metrics.BootstrapCI
+  n_bootstrap: 1000
+  confidence_level: 0.95
+  seed: 42
