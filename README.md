@@ -27,7 +27,18 @@
    pre-commit install
    ```
 
-3. Make sure you have a running OpenSearch instance. See [OpenSearch docs](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/index/).
+3. Start an OpenSearch instance via Docker:
+
+   ```bash
+   docker run -d --name opensearch -p 9200:9200 -p 9600:9600 \
+       -e "discovery.type=single-node" \
+       -e "OPENSEARCH_INITIAL_ADMIN_PASSWORD=<YourPassword>" \
+       opensearchproject/opensearch:latest
+   ```
+
+   Then update `src/configs/opensearch/default.yaml` with the matching `auth_password`.
+
+   See [OpenSearch docs](https://opensearch.org/docs/latest/install-and-configure/install-opensearch/index/) for other installation methods.
 
 ## How To Use
 
@@ -97,6 +108,13 @@ src/
   utils/                    # Utilities (I/O, seeding, saving)
   configs/                  # Hydra YAML configs
 ```
+
+## Adding a Custom Dataset
+
+1. Create a new class extending `BaseDataset` in `src/datasets/`
+2. Implement `load_corpus()`, `load_queries()`, and `load_qrels()`
+3. Add a YAML config in `src/configs/dataset/`
+4. Run with `python3 index.py dataset=your_config`
 
 ## Adding a Custom Retriever
 
