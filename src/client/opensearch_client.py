@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 import logging
+import urllib3
+import warnings
 
 from opensearchpy import OpenSearch, helpers
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+logging.getLogger("opensearch").setLevel(logging.WARNING)
 
 logger = logging.getLogger(__name__)
 
