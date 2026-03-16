@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 from abc import ABC, abstractmethod
 
+from omegaconf import DictConfig, OmegaConf
 from tqdm import tqdm
 
 from src.client.opensearch_client import OpenSearchClient
@@ -28,6 +29,8 @@ class BaseIndexer(ABC):
     ):
         self.client = client
         self.index_name = index_name
+        if isinstance(index_settings, DictConfig):
+            index_settings = OmegaConf.to_container(index_settings, resolve=True)
         self.index_settings = index_settings
 
     @abstractmethod

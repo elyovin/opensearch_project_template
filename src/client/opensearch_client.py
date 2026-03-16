@@ -1,8 +1,14 @@
 from __future__ import annotations
 
 import logging
+import urllib3
+import warnings
 
 from opensearchpy import OpenSearch, helpers
+
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+logging.getLogger("opensearch").setLevel(logging.WARNING)
 
 logger = logging.getLogger(__name__)
 
@@ -70,14 +76,14 @@ class OpenSearchClient:
         Returns:
             number of successfully indexed documents.
         """
-        actions = [
+        actions = (
             {
                 "_index": index_name,
                 "_id": doc.pop("_id"),
                 "_source": doc,
             }
             for doc in documents
-        ]
+        )
 
         success, errors = helpers.bulk(
             self.client, actions, chunk_size=chunk_size, raise_on_error=False

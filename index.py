@@ -2,7 +2,7 @@ import warnings
 
 import hydra
 from hydra.utils import instantiate
-from omegaconf import OmegaConf
+from omegaconf import OmegaConf, open_dict
 
 from src.utils.init_utils import set_random_seed, setup_saving_and_logging
 
@@ -31,12 +31,15 @@ def main(config):
     corpus = dataset.load_corpus()
     logger.info(f"Loaded corpus with {len(corpus)} documents")
 
+    force_reindex = config.indexer.get("force_reindex", False)
+    with open_dict(config.indexer):
+        del config.indexer["force_reindex"]
     indexer = instantiate(
         config.indexer,
         client=client,
         index_settings=OmegaConf.to_container(config.index_settings, resolve=True),
     )
-    indexer.index(corpus, force_reindex=config.indexer.force_reindex)
+    indexer.index(corpus, force_reindex=force_reindex)
 
     logger.info("Indexing complete.")
 
