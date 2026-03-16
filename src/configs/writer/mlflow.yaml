@@ -1,0 +1,4 @@
+_target_: src.logger.MLflowWriter
+experiment_name: "opensearch_retrieval"
+tracking_uri: "mlruns"
+run_name: "bm25_baseline"
